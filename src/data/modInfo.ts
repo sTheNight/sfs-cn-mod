@@ -1,7 +1,8 @@
-import type { ModData, ModInfo } from "@/models/ModInfo";
+import type { ModData, ModDataConfig, ModInfo } from "@/models/ModInfo";
 import axios from "axios";
 
 export const files: ModInfo[] = [];
+export const modConfig: ModDataConfig = { depsEnabled: true };
 
 const MOD_INFO_URL = "https://sfszhmod.pages.dev/data/data.json";
 
@@ -19,6 +20,7 @@ export async function getModInfo(forceRefresh = false): Promise<ModInfo[]> {
         throw new TypeError("模组信息格式错误：接口没有返回数组");
       }
 
+      modConfig.depsEnabled = data.config?.depsEnabled ?? true;
       files.splice(0, files.length, ...data.files);
       hasLoaded = true;
       return files;

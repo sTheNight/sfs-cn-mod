@@ -1,6 +1,16 @@
 import type { ModCategory } from "./Category";
 
+export interface ModRequirement {
+  name: string;
+  note?: string;
+}
+
+export interface ModDataConfig {
+  depsEnabled?: boolean;
+}
+
 export interface ModData {
+  config?: ModDataConfig;
   files: ModInfo[];
 }
 
@@ -11,7 +21,7 @@ export interface ModInfo {
   date: string;
   desc: string;
   link: string;
-  pwd: number;
+  pwd: number | string;
   tags: string[];
   category: ModCategory;
   images?: string[];
@@ -19,4 +29,8 @@ export interface ModInfo {
   author: string;
   heat?: string;
   compat: string;
+  installType?: string;
+  installUrl?: string;
+  sha256?: string;
+  requirements?: ModRequirement[];
 }
