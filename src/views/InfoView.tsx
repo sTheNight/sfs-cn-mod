@@ -57,16 +57,6 @@ export function InfoView() {
       label: "原版站点",
       icon: Globe,
     },
-    {
-      url: "https://sfs-cn-mod.pages.dev/",
-      label: "友站: SFS中文模组站",
-      icon: Globe,
-    },
-    {
-      url: "https://sfscnmod.7813.cc.cd",
-      label: "友站: SFS中文模组",
-      icon: Globe,
-    },
   ];
 
   const credits: Array<{
