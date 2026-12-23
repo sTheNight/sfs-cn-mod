@@ -1,32 +1,49 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { SettingsProvider } from "@/stores/settings";
-import { MainLayout } from "@/layouts/MainLayout";
-import { ModView } from "@/views/ModView";
-import { ModDetails } from "@/views/ModDetails";
-import { BlueprintsView } from "@/views/BlueprintsView";
-import { ToolsView } from "@/views/ToolsView";
-import { TutorialView } from "@/views/TutorialView";
-import { InfoView } from "@/views/InfoView";
-import { NotFound } from "@/views/NotFound";
+import {
+  Window,
+  WindowContent,
+  WindowTitle,
+  WindowTitlebar,
+  TrafficLights,
+} from "@/components/aqua/window";
+import { Alert, AlertDescription } from "@/components/aqua/alert";
+import { Button } from "@/components/aqua/button";
 
 export function App() {
   return (
-    <SettingsProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<MainLayout />}>
-            <Route path="/" element={<ModView />} />
-            <Route path="/mods" element={<Navigate to="/" replace />} />
-            <Route path="/mods/:name" element={<ModDetails />} />
-            <Route path="/blueprints" element={<BlueprintsView />} />
-            <Route path="/tools" element={<ToolsView />} />
-            <Route path="/tutorial" element={<TutorialView />} />
-            <Route path="/info" element={<InfoView />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </SettingsProvider>
+    <div className="aqua-desktop-wave flex min-h-dvh items-center justify-center p-4">
+      <Window className="w-full max-w-lg">
+        <WindowTitlebar className="aqua-brushed-bar border-b border-[#a6aab2]">
+          <TrafficLights />
+          <WindowTitle className="truncate px-20">
+            停止维护
+          </WindowTitle>
+        </WindowTitlebar>
+
+        <WindowContent className="aqua-pinstripe space-y-4 p-6">
+          <Alert variant="warning">
+            <AlertDescription className="mt-1 space-y-2 text-xs leading-relaxed">
+              <p>
+                因个人原因已停止维护
+              </p>
+              <p>
+                如需获取模组请使用原站点
+              </p>
+            </AlertDescription>
+          </Alert>
+
+          <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+            <Button
+              size="sm"
+              onClick={() =>
+                window.open("https://sfszhmod.pages.dev/", "_blank", "noopener,noreferrer")
+              }
+            >
+              前往原站点
+            </Button>
+          </div>
+        </WindowContent>
+      </Window>
+    </div>
   );
 }
 
